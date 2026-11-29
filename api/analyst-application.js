@@ -1,2 +1,1 @@
-import {handler} from '../lib/submit.js';
-export default handler('analyst_applications');
+export default function(req,res){return res.status(404).end();}
