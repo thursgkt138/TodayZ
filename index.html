@@ -38,13 +38,37 @@
         </div>
         <p class="note">Research is currently free for accepted requests. No account required.</p>
       </div>
+      <div class="hero-side">
+        <div class="research-map" aria-labelledby="map-title">
+          <h2 id="map-title">From question to decision</h2>
+          <p class="map-prompt">Explore a sample research question.</p>
+          <div class="map-branches">
+            <details name="research-example" open>
+              <summary>Investment thesis</summary>
+              <p>Could battery recycling become a profitable business as EV adoption grows?</p>
+              <a href="#request" data-research-type="Thesis exploration">Request thesis research</a>
+            </details>
+            <details name="research-example">
+              <summary>Company</summary>
+              <p>Does this recycler have a reliable supply of used batteries and buyers for the recovered materials?</p>
+              <a href="#request" data-research-type="Company analysis">Request company research</a>
+            </details>
+            <details name="research-example">
+              <summary>Market segment</summary>
+              <p>Who buys recycled battery materials in India, and where is demand growing?</p>
+              <a href="#request" data-research-type="Industry research">Request segment research</a>
+            </details>
+          </div>
+          <p class="map-outcome">Find the evidence that could change your decision.</p>
+        </div>
+      </div>
     </section>
 
     <section class="tz-investments" aria-labelledby="tz-investment-title"><p class="eyebrow">Past investment experience</p><h2 id="tz-investment-title">11 investments I've been part of.</h2><div class="tz-deals-window" tabindex="0" aria-label="Investment company names; focus to pause animation"><div class="tz-deals-track"><ul class="tz-deals-group"><li>GreenFi</li><li>Hydgen</li><li>Comminent</li><li>CIMWare</li><li>GreenTech MegaWatt</li><li>Intrinsic Foundries</li><li>ZeroDrag</li><li>Earthen</li><li>WorkOnGrid</li><li>Albatross Energetics</li><li>Helionis Labs</li></ul><ul class="tz-deals-group" aria-hidden="true"><li>GreenFi</li><li>Hydgen</li><li>Comminent</li><li>CIMWare</li><li>GreenTech MegaWatt</li><li>Intrinsic Foundries</li><li>ZeroDrag</li><li>Earthen</li><li>WorkOnGrid</li><li>Albatross Energetics</li><li>Helionis Labs</li></ul></div></div><p class="note">Past professional investment experience, not TodayZ's investment portfolio.</p></section>
 
     <section id="capabilities" aria-labelledby="research-title">
       <h2 id="research-title">What are you evaluating?</h2>
-      <div class="services">
+      <div class="services" data-reveal>
         <article>
           <h3>An investment thesis</h3>
           <p>Test what has to be true for an investment idea to work. Look at the evidence for it, the strongest counterarguments and the signals worth watching.</p>
@@ -68,7 +92,7 @@
         <h2 id="approach-title">How it works</h2>
         <p>A focused question helps me scope the research around your decision.</p>
       </div>
-      <ol>
+      <ol class="process" data-reveal role="list">
         <li><strong>Share your question.</strong> Tell me what you’re evaluating and what you need to decide.</li>
         <li><strong>I review your request.</strong> I’ll assess what I can answer with the evidence and time available. If I can take it on, we’ll agree on the scope and timeline.</li>
         <li><strong>Get the findings privately.</strong> I’ll share what the evidence supports and which questions still need work.</li>
@@ -141,6 +165,7 @@
       </form>
       <div id="confirmation" hidden>
         <h3 tabindex="-1">Your request is in review</h3>
+        <p id="queue-number" hidden>Queue number <strong id="queue-value"></strong></p>
         <p id="reference"></p>
         <p>Save your private tracking link to check the status of your request.</p>
         <a class="button" id="tracking">Track your request</a>

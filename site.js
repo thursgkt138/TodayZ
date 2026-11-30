@@ -29,6 +29,10 @@ form.addEventListener('submit', async (event) => {
       throw new Error(result.error || 'We couldn’t submit your request. Please try again.');
     }
 
+    if (Number.isSafeInteger(result.queue_number) && result.queue_number > 0) {
+      document.querySelector('#queue-value').textContent = '#' + result.queue_number;
+      document.querySelector('#queue-number').hidden = false;
+    }
     document.querySelector('#reference').textContent = 'Request reference: ' + result.reference;
     document.querySelector('#tracking').href = result.tracking;
     form.hidden = true;
@@ -43,3 +47,18 @@ form.addEventListener('submit', async (event) => {
     button.disabled = false;
   }
 });
+
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        reveal.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.15 });
+
+  for (const section of document.querySelectorAll('[data-reveal]')) {
+    reveal.observe(section);
+  }
+}
