@@ -1,7 +1,7 @@
 export function mountOutreach(token,host){
 const el=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;};
 const button=(label,fn)=>{const b=el('button',label);b.type='button';b.className='secondary';b.onclick=fn;return b;};
-const api=async body=>{const r=await fetch('/api/outreach',{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');return j;};
+const api=async body=>{const r=await fetch('/api/admin?workspace=outreach',{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');return j;};
 const status=el('p');status.setAttribute('role','status');let data,selected='';
 async function refresh(){try{data=await api();render();}catch(e){status.textContent=e.message;}}
 async function save(body){try{await api(body);await refresh();status.textContent='Saved successfully.';}catch(e){status.textContent=e.message;}}
