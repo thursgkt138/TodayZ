@@ -1,4 +1,6 @@
-﻿const form = document.querySelector('#request-form');
+﻿import { refreshMilestones } from './milestones.js';
+
+const form = document.querySelector('#request-form');
 const researchType = form.elements.namedItem('research_type');
 const message = document.querySelector('#message');
 const confirmation = document.querySelector('#confirmation');
@@ -38,6 +40,7 @@ form.addEventListener('submit', async (event) => {
     form.hidden = true;
     confirmation.hidden = false;
     confirmation.querySelector('h3').focus();
+    void refreshMilestones();
   } catch (error) {
     message.classList.add('error');
     message.textContent = error instanceof TypeError

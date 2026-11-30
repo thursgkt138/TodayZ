@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/mobile.css">
   <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/milestones.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Playfair+Display:wght@500&display=swap');
 .home .hero{grid-template-columns:minmax(0,1fr);gap:0}.home .hero>div{max-width:65rem}.home .hero .lead{max-width:48rem}
@@ -99,6 +100,24 @@
       </ol>
     </section>
 
+    <section class="milestones" aria-labelledby="milestone-title">
+      <div class="milestone-intro">
+        <h2 id="milestone-title">The first 100 questions</h2>
+        <p>Curiosity is contagious.</p>
+      </div>
+      <p id="milestone-status" role="status">Loading research milestones?</p>
+      <div id="milestone-data" hidden>
+        <div class="milestone-summary">
+          <p><strong id="milestone-count"></strong> research requests</p>
+          <p id="milestone-percent"></p>
+        </div>
+        <progress id="milestone-progress" aria-label="Progress toward the current research request goal" max="100" value="0"></progress>
+        <div class="milestone-meter" aria-hidden="true"><span id="milestone-fill"></span></div>
+        <p id="milestone-remaining"></p>
+        <ol id="milestone-list" role="list" aria-label="Research request milestones"></ol>
+      </div>
+    </section>
+
     <section class="formsection" id="request" aria-labelledby="request-title">
       <div>
         <h2 id="request-title">Request research</h2>
@@ -165,7 +184,7 @@
       </form>
       <div id="confirmation" hidden>
         <h3 tabindex="-1">Your request is in review</h3>
-        <p id="queue-number" hidden>Queue number <strong id="queue-value"></strong></p>
+        <p id="queue-number" hidden><span>Your permanent request number</span><strong id="queue-value"></strong></p>
         <p id="reference"></p>
         <p>Save your private tracking link to check the status of your request.</p>
         <a class="button" id="tracking">Track your request</a>
@@ -181,7 +200,7 @@
       <a href="/track.html">Track request</a>
     </div>
   </footer>
-  <script defer src="/site.js"></script>
+  <script type="module" src="/site.js"></script>
   <script defer src="/mobile.js"></script>
 </body>
 </html>
